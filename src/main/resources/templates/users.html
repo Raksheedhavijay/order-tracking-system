@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users - Order Tracking System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>👥 User Management</h1>
+            <p>Manage customers and administrators</p>
+        </header>
+        
+        <nav>
+            <ul>
+                <li><a th:href="@{/}">Home</a></li>
+                <li><a th:href="@{/users}">Users</a></li>
+                <li><a th:href="@{/orders}">Orders</a></li>
+                <li><a th:href="@{/reports}">Reports</a></li>
+            </ul>
+        </nav>
+        
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <div class="card-header" style="margin: 0;">All Users</div>
+                <a th:href="@{/users/new}" class="btn btn-primary">+ Add New User</a>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Join Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="user : ${users}">
+                        <td th:text="${user.userId}">1</td>
+                        <td th:text="${user.name}">John Doe</td>
+                        <td th:text="${user.email}">john@example.com</td>
+                        <td>
+                            <span th:if="${user.role == 'Admin'}" class="status-badge status-delivered" th:text="${user.role}">Admin</span>
+                            <span th:if="${user.role == 'Customer'}" class="status-badge status-placed" th:text="${user.role}">Customer</span>
+                        </td>
+                        <td th:text="${#temporals.format(user.joinDate, 'yyyy-MM-dd HH:mm')}">2024-01-01</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div th:if="${#lists.isEmpty(users)}" style="text-align: center; padding: 40px; color: #6c757d;">
+                <p>No users found. Click "Add New User" to create one.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

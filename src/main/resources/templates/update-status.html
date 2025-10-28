@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Order Status - Order Tracking System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔄 Update Order Status</h1>
+            <p>Change the status of order #<span th:text="${order.orderId}">1</span></p>
+        </header>
+        
+        <nav>
+            <ul>
+                <li><a th:href="@{/}">Home</a></li>
+                <li><a th:href="@{/users}">Users</a></li>
+                <li><a th:href="@{/orders}">Orders</a></li>
+                <li><a th:href="@{/reports}">Reports</a></li>
+            </ul>
+        </nav>
+        
+        <div class="card">
+            <div class="card-header">Current Order Information</div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px;">
+                <div>
+                    <strong>Customer:</strong><br>
+                    <span th:text="${order.user.name}">John Doe</span>
+                </div>
+                <div>
+                    <strong>Total Amount:</strong><br>
+                    <span th:text="'$' + ${#numbers.formatDecimal(order.totalAmount, 1, 2)}">$299.99</span>
+                </div>
+                <div>
+                    <strong>Current Status:</strong><br>
+                    <span th:class="'status-badge status-' + ${#strings.toLowerCase(order.currentStatus)}" 
+                          th:text="${order.currentStatus}">Placed</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">Update Status</div>
+            
+            <form th:action="@{/orders/{id}/update-status(id=${order.orderId})}" method="post">
+                <div class="form-group">
+                    <label for="status">New Status:</label>
+                    <select id="status" name="status" required>
+                        <option value="">Select Status</option>
+                        <option th:each="status : ${statuses}" th:value="${status}" th:text="${status}">Status</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="updatedBy">Updated By:</label>
+                    <select id="updatedBy" name="updatedBy" required>
+                        <option value="">Select User</option>
+                        <option th:each="user : ${users}" th:value="${user.userId}" th:text="${user.name}">User Name</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="remarks">Remarks:</label>
+                    <textarea id="remarks" name="remarks" rows="4" placeholder="Enter any remarks or notes about this status change"></textarea>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <button type="submit" class="btn btn-primary">Update Status</button>
+                    <a th:href="@{/orders/{id}(id=${order.orderId})}" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">Status Flow Guide</div>
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <span class="status-badge status-placed">Placed</span>
+                <span>→</span>
+                <span class="status-badge status-processed">Processed</span>
+                <span>→</span>
+                <span class="status-badge status-shipped">Shipped</span>
+                <span>→</span>
+                <span class="status-badge status-delivered">Delivered</span>
+            </div>
+            <p style="margin-top: 15px; color: #6c757d;">
+                <strong>Note:</strong> Orders can be cancelled at any stage. Ensure proper status transitions for accurate tracking.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
+

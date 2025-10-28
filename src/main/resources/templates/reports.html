@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Order Tracking System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Reports & Analytics</h1>
+            <p>Order status summary and performance metrics</p>
+        </header>
+        
+        <nav>
+            <ul>
+                <li><a th:href="@{/}">Home</a></li>
+                <li><a th:href="@{/users}">Users</a></li>
+                <li><a th:href="@{/orders}">Orders</a></li>
+                <li><a th:href="@{/reports}">Reports</a></li>
+            </ul>
+        </nav>
+        
+        <div class="card">
+            <div class="card-header">Order Status Summary</div>
+            
+            <div class="report-grid">
+                <div class="report-card" th:if="${statusSummary.containsKey('Placed')}">
+                    <h3 th:text="${statusSummary.get('Placed')}">0</h3>
+                    <p>Placed Orders</p>
+                </div>
+                
+                <div class="report-card" th:if="${statusSummary.containsKey('Processed')}">
+                    <h3 th:text="${statusSummary.get('Processed')}">0</h3>
+                    <p>Processed Orders</p>
+                </div>
+                
+                <div class="report-card" th:if="${statusSummary.containsKey('Shipped')}">
+                    <h3 th:text="${statusSummary.get('Shipped')}">0</h3>
+                    <p>Shipped Orders</p>
+                </div>
+                
+                <div class="report-card" th:if="${statusSummary.containsKey('Delivered')}">
+                    <h3 th:text="${statusSummary.get('Delivered')}">0</h3>
+                    <p>Delivered Orders</p>
+                </div>
+                
+                <div class="report-card" th:if="${statusSummary.containsKey('Cancelled')}">
+                    <h3 th:text="${statusSummary.get('Cancelled')}">0</h3>
+                    <p>Cancelled Orders</p>
+                </div>
+            </div>
+            
+            <div th:if="${#maps.isEmpty(statusSummary)}" style="text-align: center; padding: 40px; color: #6c757d;">
+                <p>No order data available yet. Create some orders to see statistics.</p>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">Detailed Status Breakdown</div>
+            <table th:if="${!#maps.isEmpty(statusSummary)}">
+                <thead>
+                    <tr>
+                        <th>Status</th>
+                        <th>Count</th>
+                        <th>Visual</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="entry : ${statusSummary}">
+                        <td>
+                            <span th:class="'status-badge status-' + ${#strings.toLowerCase(entry.key)}" 
+                                  th:text="${entry.key}">Status</span>
+                        </td>
+                        <td th:text="${entry.value}">0</td>
+                        <td>
+                            <div style="background: #e0e0e0; border-radius: 10px; height: 20px; width: 100%; max-width: 300px;">
+                                <div th:style="'width: ' + ${entry.value * 10} + '%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); height: 100%; border-radius: 10px; min-width: 20px;'"></div>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">Quick Actions</div>
+            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                <a th:href="@{/orders}" class="btn btn-primary">View All Orders</a>
+                <a th:href="@{/orders/new}" class="btn btn-success">Create New Order</a>
+                <a th:href="@{/users}" class="btn btn-secondary">Manage Users</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

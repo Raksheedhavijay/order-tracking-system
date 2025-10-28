@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Order - Order Tracking System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .order-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        .item-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 10px;
+            align-items: end;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛒 Create New Order</h1>
+            <p>Place a new order for a customer</p>
+        </header>
+        
+        <nav>
+            <ul>
+                <li><a th:href="@{/}">Home</a></li>
+                <li><a th:href="@{/users}">Users</a></li>
+                <li><a th:href="@{/orders}">Orders</a></li>
+                <li><a th:href="@{/reports}">Reports</a></li>
+            </ul>
+        </nav>
+        
+        <div class="card">
+            <div class="card-header">Order Information</div>
+            
+            <form id="orderForm">
+                <div class="form-group">
+                    <label for="userId">Customer:</label>
+                    <select id="userId" required>
+                        <option value="">Select Customer</option>
+                        <option th:each="user : ${users}" th:value="${user.userId}" th:text="${user.name}">Customer Name</option>
+                    </select>
+                </div>
+                
+                <div class="card-header" style="margin-top: 30px;">Order Items</div>
+                <div id="orderItems">
+                    <div class="order-item">
+                        <div class="item-row">
+                            <div class="form-group" style="margin: 0;">
+                                <label>Product Name:</label>
+                                <input type="text" class="product-name" required placeholder="Enter product name">
+                            </div>
+                            <div class="form-group" style="margin: 0;">
+                                <label>Quantity:</label>
+                                <input type="number" class="quantity" min="1" value="1" required>
+                            </div>
+                            <div class="form-group" style="margin: 0;">
+                                <label>Price:</label>
+                                <input type="number" class="price" step="0.01" min="0" required placeholder="0.00">
+                            </div>
+                            <button type="button" class="btn btn-danger remove-item" style="display: none;">Remove</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="button" id="addItem" class="btn btn-secondary">+ Add Another Item</button>
+                
+                <div style="margin-top: 30px;">
+                    <button type="submit" class="btn btn-primary">Place Order</button>
+                    <a th:href="@{/orders}" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        let itemCount = 1;
+        
+        document.getElementById('addItem').addEventListener('click', function() {
+            itemCount++;
+            const itemsContainer = document.getElementById('orderItems');
+            const newItem = document.createElement('div');
+            newItem.className = 'order-item';
+            newItem.innerHTML = `
+                <div class="item-row">
+                    <div class="form-group" style="margin: 0;">
+                        <label>Product Name:</label>
+                        <input type="text" class="product-name" required placeholder="Enter product name">
+                    </div>
+                    <div class="form-group" style="margin: 0;">
+                        <label>Quantity:</label>
+                        <input type="number" class="quantity" min="1" value="1" required>
+                    </div>
+                    <div class="form-group" style="margin: 0;">
+                        <label>Price:</label>
+                        <input type="number" class="price" step="0.01" min="0" required placeholder="0.00">
+                    </div>
+                    <button type="button" class="btn btn-danger remove-item">Remove</button>
+                </div>
+            `;
+            itemsContainer.appendChild(newItem);
+            updateRemoveButtons();
+        });
+        
+        document.getElementById('orderItems').addEventListener('click', function(e) {
+            if (e.target.classList.contains('remove-item')) {
+                e.target.closest('.order-item').remove();
+                itemCount--;
+                updateRemoveButtons();
+            }
+        });
+        
+        function updateRemoveButtons() {
+            const items = document.querySelectorAll('.order-item');
+            items.forEach((item, index) => {
+                const removeBtn = item.querySelector('.remove-item');
+                if (items.length > 1) {
+                    removeBtn.style.display = 'inline-block';
+                } else {
+                    removeBtn.style.display = 'none';
+                }
+            });
+        }
+        
+        document.getElementById('orderForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const userId = document.getElementById('userId').value;
+            const items = [];
+            
+            document.querySelectorAll('.order-item').forEach(item => {
+                const productName = item.querySelector('.product-name').value;
+                const quantity = parseInt(item.querySelector('.quantity').value);
+                const price = parseFloat(item.querySelector('.price').value);
+                
+                items.push({ productName, quantity, price });
+            });
+            
+            const orderData = { userId: parseInt(userId), items };
+            
+            try {
+                const response = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(orderData)
+                });
+                
+                if (response.ok) {
+                    alert('Order placed successfully!');
+                    window.location.href = '/orders';
+                } else {
+                    alert('Error placing order. Please try again.');
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Tracking System - Home</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📦 Order Tracking System</h1>
+            <p>E-Commerce Order Management & Status Tracking</p>
+        </header>
+        
+        <nav>
+            <ul>
+                <li><a th:href="@{/}">Home</a></li>
+                <li><a th:href="@{/users}">Users</a></li>
+                <li><a th:href="@{/orders}">Orders</a></li>
+                <li><a th:href="@{/reports}">Reports</a></li>
+            </ul>
+        </nav>
+        
+        <div class="card">
+            <div class="card-header">Welcome to Order Tracking System</div>
+            <p>Manage your e-commerce orders efficiently with real-time status tracking and comprehensive reporting.</p>
+            
+            <div class="report-grid" style="margin-top: 30px;">
+                <div class="report-card">
+                    <h3>👥</h3>
+                    <p>Manage Users</p>
+                    <a th:href="@{/users}" class="btn btn-secondary" style="margin-top: 15px;">View Users</a>
+                </div>
+                
+                <div class="report-card">
+                    <h3>📋</h3>
+                    <p>Track Orders</p>
+                    <a th:href="@{/orders}" class="btn btn-secondary" style="margin-top: 15px;">View Orders</a>
+                </div>
+                
+                <div class="report-card">
+                    <h3>📊</h3>
+                    <p>View Reports</p>
+                    <a th:href="@{/reports}" class="btn btn-secondary" style="margin-top: 15px;">View Reports</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">Features</div>
+            <ul style="line-height: 2;">
+                <li>✅ User Management (Customer & Admin roles)</li>
+                <li>✅ Order Creation and Tracking</li>
+                <li>✅ Real-time Status Updates (Placed → Processed → Shipped → Delivered → Cancelled)</li>
+                <li>✅ Detailed Order History and Status Logs</li>
+                <li>✅ Comprehensive Reporting Dashboard</li>
+                <li>✅ RESTful API Support</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
+

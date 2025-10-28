@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders - Order Tracking System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📋 Order Management</h1>
+            <p>Track and manage all orders</p>
+        </header>
+        
+        <nav>
+            <ul>
+                <li><a th:href="@{/}">Home</a></li>
+                <li><a th:href="@{/users}">Users</a></li>
+                <li><a th:href="@{/orders}">Orders</a></li>
+                <li><a th:href="@{/reports}">Reports</a></li>
+            </ul>
+        </nav>
+        
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <div class="card-header" style="margin: 0;">All Orders</div>
+                <a th:href="@{/orders/new}" class="btn btn-primary">+ Create New Order</a>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Order Date</th>
+                        <th>Total Amount</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="order : ${orders}">
+                        <td th:text="${order.orderId}">1</td>
+                        <td th:text="${order.user.name}">John Doe</td>
+                        <td th:text="${#temporals.format(order.orderDate, 'yyyy-MM-dd HH:mm')}">2024-01-01</td>
+                        <td th:text="'$' + ${#numbers.formatDecimal(order.totalAmount, 1, 2)}">$299.99</td>
+                        <td>
+                            <span th:class="'status-badge status-' + ${#strings.toLowerCase(order.currentStatus)}" 
+                                  th:text="${order.currentStatus}">Placed</span>
+                        </td>
+                        <td>
+                            <a th:href="@{/orders/{id}(id=${order.orderId})}" class="btn btn-primary" style="padding: 8px 16px;">View Details</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div th:if="${#lists.isEmpty(orders)}" style="text-align: center; padding: 40px; color: #6c757d;">
+                <p>No orders found. Click "Create New Order" to place one.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
